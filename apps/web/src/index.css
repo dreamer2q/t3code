@@ -481,6 +481,13 @@ html[data-mobile-composer-route-transition="true"]::view-transition-old(t3-mobil
   }
 }
 
+/* A URL in code that a click would open, while the pointer is on it. The marker is set only then. */
+[data-chat-code-link-highlights] ::highlight(t3-chat-code-url) {
+  color: var(--primary);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+}
+
 [data-thread-find-highlights]::highlight(t3-thread-find-active),
 [data-thread-find-highlights] ::highlight(t3-thread-find-active),
 [data-file-find-highlights]::highlight(t3-file-find-active),

@@ -1425,6 +1425,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("links default browser in-app browser external open")],
   },
   {
+    id: "chat-code-link-clicks",
+    title: msg("Open links in code"),
+    to: "/settings/chat",
+    searchTerms: [msg("url web address inline code block click command ctrl modifier open link")],
+  },
+  {
     id: "browser-search-engine",
     title: msg("Search engine"),
     to: "/settings/browser",

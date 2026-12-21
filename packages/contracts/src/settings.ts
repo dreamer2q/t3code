@@ -334,6 +334,10 @@ export {
 export const BrowserLinkTarget = Schema.Literals(["system", "app"]);
 export type BrowserLinkTarget = typeof BrowserLinkTarget.Type;
 export const DEFAULT_BROWSER_LINK_TARGET: BrowserLinkTarget = "system";
+/** How a click on an http(s) URL inside inline code or a code block opens it. */
+export const ChatCodeLinkClicks = Schema.Literals(["modifier", "always", "off"]);
+export type ChatCodeLinkClicks = typeof ChatCodeLinkClicks.Type;
+export const DEFAULT_CHAT_CODE_LINK_CLICKS: ChatCodeLinkClicks = "modifier";
 /**
  * Where a plain click opens a subagent, a side chat or a linked environment's thread: beside the
  * thread you are in, or in its place. A modified click opens it in the other one.
@@ -482,6 +486,10 @@ export const ClientSettingsSchema = Schema.Struct({
 
   browserLinkTarget: BrowserLinkTarget.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_BROWSER_LINK_TARGET)),
+  ),
+
+  chatCodeLinkClicks: ChatCodeLinkClicks.pipe(
+    Schema.withDecodingDefault(Effect.succeed(DEFAULT_CHAT_CODE_LINK_CLICKS)),
   ),
 
   browserSearchEngine: BrowserSearchEngine.pipe(

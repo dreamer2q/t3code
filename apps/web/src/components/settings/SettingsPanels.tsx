@@ -24,6 +24,8 @@ import {
   type SidebarProjectGroupingMode,
 } from "@t3tools/contracts";
 import {
+  type ChatCodeLinkClicks,
+  DEFAULT_CHAT_CODE_LINK_CLICKS,
   DEFAULT_UNIFIED_SETTINGS,
   type DiffLayout,
   MAX_SIDEBAR_AUTO_SETTLE_AFTER_DAYS,
@@ -802,6 +804,7 @@ export function useSettingsRestore(onRestored?: () => void) {
       browserRecordingShowKeyPresses: DEFAULT_UNIFIED_SETTINGS.browserRecordingShowKeyPresses,
       browserRecordingShowMousePresses: DEFAULT_UNIFIED_SETTINGS.browserRecordingShowMousePresses,
       browserLinkTarget: DEFAULT_UNIFIED_SETTINGS.browserLinkTarget,
+      chatCodeLinkClicks: DEFAULT_UNIFIED_SETTINGS.chatCodeLinkClicks,
       browserSearchEngine: DEFAULT_UNIFIED_SETTINGS.browserSearchEngine,
       browserCustomSearchUrl: DEFAULT_UNIFIED_SETTINGS.browserCustomSearchUrl,
       browserAutoShowFloatingPreview: DEFAULT_UNIFIED_SETTINGS.browserAutoShowFloatingPreview,
@@ -1324,9 +1327,17 @@ export function GeneralSettingsPanel() {
   );
 }
 
+const CODE_LINK_CLICKS_LABELS: Readonly<Record<ChatCodeLinkClicks, string | Msg>> = {
+  modifier: msg("With ⌘ or Ctrl held"),
+  always: msg("On any click"),
+  off: msg("Never"),
+};
+const CODE_LINK_CLICKS = Object.keys(CODE_LINK_CLICKS_LABELS) as ReadonlyArray<ChatCodeLinkClicks>;
+
 export function ChatSettingsPanel() {
   const setting = useSearchableSetting();
   const gt = useGT();
+  const m = useMessages();
   const modifierLabel = isMacPlatform(navigator.platform) ? "⌘" : "Ctrl";
   const sendShortcutOptions = [
     { value: "enter", label: "Enter" },
@@ -1409,6 +1420,45 @@ export function ChatSettingsPanel() {
                       {option.label}
                       {settings.sendShortcut === option.value && <CheckIcon aria-hidden="true" />}
                     </span>
+                  </SelectItem>
+                ))}
+              </SelectPopup>
+            </Select>
+          }
+        />
+        <SettingsRow
+          {...setting("chat-code-link-clicks")}
+          description={gt`How a click opens a web address inside inline code or a code block. Web addresses in plain text always open.`}
+          resetAction={
+            settings.chatCodeLinkClicks !== DEFAULT_CHAT_CODE_LINK_CLICKS ? (
+              <SettingResetButton
+                ariaLabel={gt`Reset opening links in code to default`}
+                onClick={() =>
+                  updateSettings({ chatCodeLinkClicks: DEFAULT_CHAT_CODE_LINK_CLICKS })
+                }
+              />
+            ) : null
+          }
+          control={
+            <Select
+              value={settings.chatCodeLinkClicks}
+              onValueChange={(value) => {
+                if (value === "modifier" || value === "always" || value === "off") {
+                  updateSettings({ chatCodeLinkClicks: value });
+                }
+              }}
+            >
+              <SelectTrigger
+                size="sm"
+                className="w-auto min-w-0 max-w-full"
+                aria-label={gt`Open links in code`}
+              >
+                <SelectValue>{m(CODE_LINK_CLICKS_LABELS[settings.chatCodeLinkClicks])}</SelectValue>
+              </SelectTrigger>
+              <SelectPopup align="end" alignItemWithTrigger={false}>
+                {CODE_LINK_CLICKS.map((value) => (
+                  <SelectItem key={value} value={value}>
+                    {m(CODE_LINK_CLICKS_LABELS[value])}
                   </SelectItem>
                 ))}
               </SelectPopup>
